@@ -50,7 +50,7 @@ By calculating an **entropy z-score** via a streaming Exponential Moving Average
                                                    Adaptive Temperature
                                                             │
                                                             ▼
-                                                  Top-k / Top-p Sampling
+                                                      Min-p Sampling
                                                             │
                                                             ▼
                                                     Selected Token ──> Loop Next Step
