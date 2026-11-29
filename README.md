@@ -60,6 +60,9 @@ By calculating an **entropy z-score** via a streaming Exponential Moving Average
 
 ```text
 EnTrance/
+├── eval/
+    ├── evaluate.py
+    └── pareto_plot.png # Graph of EnTrance's score relative to other models.
 ├── model_design/
 │   ├── adaptive_control.py  # Metrics tracking & z-score temperature scaling
 │   └── engine.py            # Token-by-token generation & custom sampler
@@ -108,7 +111,7 @@ uv run python main.py
 
 ## 📊 Benchmark Evaluation
 
-To quantify the trade-off between creative variety and local narrative flow, EnTrance was evaluated against fixed-temperature baselines across **50 prompts** from the `euclaise/writingprompts` test split (**3 random seeds per prompt**, 150 total generations per condition, `max_tokens=1024` using `Qwen3-4B-Instruct-2507-Q4_K_M`)[cite: 1].
+To quantify the trade-off between creative variety and local narrative flow, EnTrance was evaluated against fixed-temperature baselines across **50 prompts** from the `euclaise/writingprompts` test split (**3 random seeds per prompt**, 150 total generations per condition, `max_tokens=1024` using `Qwen3-4B-Instruct-2507-Q4_K_M`).
 
 | Condition | Cross-Run Lexical Diversity (↑) | Local Lexical Continuity (↑) | Mean Temperature ± SD |
 | :--- | :---: | :---: | :---: |
@@ -121,7 +124,7 @@ To quantify the trade-off between creative variety and local narrative flow, EnT
 
 - **Higher Cross-Run Diversity:** EnTrance achieves the highest lexical diversity (**0.7592**, measured as $1 - \text{mean pairwise TF-IDF cosine similarity}$ across seeds), outperforming every fixed-temperature baseline without collapsing into incoherence.
 - **Controlled Continuity Trade-off:** Local lexical continuity (mean adjacent-sentence TF-IDF cosine similarity) remains closely aligned with static baselines (**0.0310** vs. ~0.0339–0.0354), showing that dynamic temperature spikes explore varied phrasing while preserving sentence-to-sentence cohesion.
-- **Active Temperature Modulation:** Rather than hovering near a static midpoint, the controller dynamically spans a wide operating range (**0.96 ± 0.59**) in response to live token entropy[cite: 1].
+- **Active Temperature Modulation:** Rather than hovering near a static midpoint, the controller dynamically spans a wide operating range (**0.96 ± 0.59**) in response to live token entropy.
 
 ![EnTrance Pareto Frontier](eval/pareto_plot.png)
 
