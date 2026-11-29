@@ -61,8 +61,8 @@ By calculating an **entropy z-score** via a streaming Exponential Moving Average
 ```text
 EnTrance/
 ├── eval/
-    ├── evaluate.py
-    └── pareto_plot.png # Graph of EnTrance's score relative to other models.
+│   ├── evaluate.py
+│   └── pareto_plot.png # Graph of EnTrance's score relative to other models.
 ├── model_design/
 │   ├── adaptive_control.py  # Metrics tracking & z-score temperature scaling
 │   └── engine.py            # Token-by-token generation & custom sampler
