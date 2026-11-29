@@ -3,6 +3,9 @@ name = "entrance"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
+    "datasets>=5.2.0",
     "llama-cpp-python==0.3.34",
+    "matplotlib>=3.11.2",
     "numpy==2.5.1",
+    "scikit-learn>=1.9.1",
 ]
