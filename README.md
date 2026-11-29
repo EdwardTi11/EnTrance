@@ -111,6 +111,10 @@ uv run python main.py
 
 ## 📊 Benchmark Evaluation
 
+**[📓 Run the EnTrance Evaluation on Kaggle](https://www.kaggle.com/code/edwardtitov/entrance-evaluation)**
+
+The notebook provides an executable demonstration of EnTrance, including evaluation inputs, generated outputs, and experimental results.
+
 To quantify the trade-off between creative variety and local narrative flow, EnTrance was evaluated against fixed-temperature baselines across **50 prompts** from the `euclaise/writingprompts` test split (**3 random seeds per prompt**, 150 total generations per condition, `max_tokens=1024` using `Qwen3-4B-Instruct-2507-Q4_K_M`).
 
 | Condition | Cross-Run Lexical Diversity (↑) | Local Lexical Continuity (↑) | Mean Temperature ± SD |
