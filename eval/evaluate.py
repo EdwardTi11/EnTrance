@@ -127,8 +127,9 @@ def main():
                 story_group.append(text)
                 
                 # Collect temperature trace if available
-                if trace and "temperatures" in trace:
-                    cond_temps.extend(trace["temperatures"])
+                step_trace = trace.get("step_trace", []) if isinstance(trace, dict) else []
+                if step_trace:
+                    cond_temps.extend([step.get("temperature_used", cfg["temperature"]) for step in step_trace])
                 else:
                     cond_temps.append(cfg["temperature"])
 
