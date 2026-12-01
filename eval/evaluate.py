@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from datasets import load_dataset
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from fastembed import TextEmbedding
 from llama_cpp import Llama
 
 # Import EnTrance components
@@ -56,27 +57,25 @@ def compute_cross_run_diversity(stories):
     mean_sim = np.mean(pairs) if pairs else 0.0
     return float(1.0 - mean_sim)
 
-def compute_local_continuity(story):
+def compute_local_continuity(story: str, embedding_model) -> float:
     """
-    Computes mean adjacent-sentence TF-IDF cosine similarity within a story.
+    Computes mean adjacent-sentence cosine similarity within a story using FastEmbed.
     """
     sentences = split_into_sentences(story)
     if len(sentences) < 2:
         return 0.0
+
+    embeddings = np.array(list(embedding_model.embed(sentences)))
     
-    vectorizer = TfidfVectorizer(stop_words='english')
-    try:
-        tfidf_matrix = vectorizer.fit_transform(sentences)
-    except ValueError:
-        # Fallback if vocabulary is empty after stopword removal
-        return 0.0
-        
-    similarities = []
-    for i in range(len(sentences) - 1):
-        sim = cosine_similarity(tfidf_matrix.getrow(i), tfidf_matrix.getrow(i + 1))[0, 0]
-        similarities.append(sim)
-        
-    return float(np.mean(similarities)) if similarities else 0.0
+    # Normalize rows (safe even if FastEmbed already L2-normalized them)
+    norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
+    # Avoid division by zero if an empty/weird string produces a zero vector
+    norms = np.where(norms == 0, 1e-10, norms)
+    normed = embeddings / norms
+
+    # Dot product of adjacent rows gives cosine similarity
+    similarities = np.sum(normed[:-1] * normed[1:], axis=1)
+    return float(np.mean(similarities))
 
 def main():
     print(f"Loading model from {MODEL_PATH}...")
@@ -88,6 +87,9 @@ def main():
         verbose=False,
         logits_all=False
     )
+
+    print("Loading FastEmbed model (BAAI/bge-small-en-v1.5) for local semantic continuity...")
+    embedding_model = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
 
     print("Loading euclaise/writingprompts dataset...")
     dataset = load_dataset("euclaise/writingprompts", split="test")
@@ -113,8 +115,6 @@ def main():
             for seed in SEEDS:
                 decoder_controller = DecoderController() if cfg["mode"] == "adaptive" else None
                 
-                # If fixed, override initial temperature behavior if needed via engine parameters
-                # Assuming generate_text accepts temperature or uses controller defaults
                 text, trace = generate_text(
                     model=model,
                     prompt=prompt,
@@ -133,12 +133,12 @@ def main():
                 else:
                     cond_temps.append(cfg["temperature"])
 
-            # 1. Cross-Run Lexical Diversity for this prompt
+            # 1. Cross-Run Lexical Diversity (TF-IDF) for this prompt
             div = compute_cross_run_diversity(story_group)
             results[cond_name]["diversity"].append(div)
 
-            # 2. Local Lexical Continuity averaged across the 3 generated stories
-            cont = np.mean([compute_local_continuity(s) for s in story_group])
+            # 2. Local Semantic Continuity (FastEmbed) averaged across the 3 generated stories
+            cont = np.mean([compute_local_continuity(s, embedding_model) for s in story_group])
             results[cond_name]["continuity"].append(cont)
             
             results[cond_name]["temps"].extend(cond_temps)
@@ -149,7 +149,7 @@ def main():
     summary_lines = [
         "# EnTrance Evaluation Summary",
         "",
-        "| Condition | Cross-Run Lexical Diversity (↑) | Local Lexical Continuity (↑) | Mean Temperature ± SD |",
+        "| Condition | Cross-Run Lexical Diversity (↑) | Local Semantic Continuity (↑) | Mean Temperature ± SD |",
         "| :--- | :---: | :---: | :---: |"
     ]
 
@@ -177,9 +177,9 @@ def main():
     print("\nSaved summary to eval/summary.md")
 
     # Plot Pareto Frontier
-    ax.set_title("EnTrance Pareto Frontier: Diversity vs. Continuity", fontsize=12, fontweight='bold')
-    ax.set_xlabel("Cross-Run Lexical Diversity (1 - Cosine Sim) [Higher = More Diverse]", fontsize=10)
-    ax.set_ylabel("Local Lexical Continuity (Adjacent Sentence Sim) [Higher = Smoother]", fontsize=10)
+    ax.set_title("EnTrance Pareto Frontier: Diversity vs. Semantic Continuity", fontsize=12, fontweight='bold')
+    ax.set_xlabel("Cross-Run Lexical Diversity (1 - TF-IDF Cosine Sim) [Higher = More Diverse]", fontsize=10)
+    ax.set_ylabel("Local Semantic Continuity (Adjacent Sentence FastEmbed Sim) [Higher = Smoother]", fontsize=10)
     ax.grid(True, linestyle='--', alpha=0.6)
     ax.legend(loc='lower left', frameon=True)
     
