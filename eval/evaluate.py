@@ -23,6 +23,7 @@ MAX_TOKENS = 1024
 CONDITIONS = {
     "Fixed T=0.5": {"mode": "fixed", "temperature": 0.5},
     "Fixed T=0.8": {"mode": "fixed", "temperature": 0.8},
+    "Fixed T=0.96": {"mode": "fixed", "temperature": 0.96},
     "Fixed T=1.1": {"mode": "fixed", "temperature": 1.1},
     "EnTrance": {"mode": "adaptive", "temperature": 0.8},  # Base temp for adaptive scaling
 }
@@ -155,8 +156,8 @@ def main():
 
     fig, ax = plt.subplots(figsize=(8, 6))
 
-    colors = {"Fixed T=0.5": "#1f77b4", "Fixed T=0.8": "#ff7f0e", "Fixed T=1.1": "#2ca02c", "EnTrance": "#d62728"}
-    markers = {"Fixed T=0.5": "o", "Fixed T=0.8": "s", "Fixed T=1.1": "^", "EnTrance": "*"}
+    colors = {"Fixed T=0.5": "#1f77b4", "Fixed T=0.8": "#ff7f0e", "Fixed T=0.96": "#cd2baa", "Fixed T=1.1": "#2ca02c", "EnTrance": "#d62728"}
+    markers = {"Fixed T=0.5": "o", "Fixed T=0.8": "s", "Fixed T=0.96": "D", "Fixed T=1.1": "^", "EnTrance": "*"}
 
     for cond_name in CONDITIONS:
         mean_div = np.mean(results[cond_name]["diversity"])
