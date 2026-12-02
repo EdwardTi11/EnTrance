@@ -7,6 +7,5 @@ dependencies = [
     "fastembed>=0.9.1",
     "llama-cpp-python==0.3.34",
     "matplotlib>=3.11.2",
-    "numpy==2.5.1",
     "scikit-learn>=1.9.1",
 ]

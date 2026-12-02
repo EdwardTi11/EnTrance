@@ -302,7 +302,6 @@ dependencies = [
     { name = "fastembed" },
     { name = "llama-cpp-python" },
     { name = "matplotlib" },
-    { name = "numpy" },
     { name = "scikit-learn" },
 ]
 
@@ -312,7 +311,6 @@ requires-dist = [
     { name = "fastembed", specifier = ">=0.9.1" },
     { name = "llama-cpp-python", specifier = "==0.3.34" },
     { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "numpy", specifier = "==2.5.1" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
 ]
 
