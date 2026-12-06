@@ -1,5 +1,7 @@
 # EnTrance: Entropy-Guided Neural Traversal for Adaptive Decoding
 
+![EnTrance Pareto Frontier](eval/pareto_plot.png)
+
 🚀 **Dynamic inference-time decoding for autoregressive language models.**
 
 **EnTrance** is an inference-time decoding framework that monitors a language model's token distribution at every decoding step to dynamically adapt the sampling temperature on the fly.
@@ -130,8 +132,6 @@ To quantify the trade-off between creative variety and local narrative flow, EnT
 - **Unmatched Performance Across Metrics:** EnTrance achieves both the highest cross-run lexical diversity (**0.6917**, measured as $1 - \text{mean pairwise TF-IDF cosine similarity}$ across seeds) and the highest local semantic continuity (**0.5742**, measured as mean adjacent-sentence cosine similarity via FastEmbed `BAAI/bge-small-en-v1.5` embeddings), completely dominating the Pareto frontier compared to all static temperature baselines.
 - **The Static T=0.96 Baseline Control:** Adding the `Fixed T=0.96` condition proves that simply operating at EnTrance's mean temperature is not enough; the static 0.96 configuration lands lower in semantic continuity (0.5664) and lexical diversity (0.6319), highlighting the clear benefit of dynamic regulation.
 - **Active Temperature Modulation:** Rather than holding a rigid value, the controller dynamically spans a wide operating range (**0.96 ± 0.58**) in response to live token entropy, optimizing generation quality on the fly.
-
-![EnTrance Pareto Frontier](eval/pareto_plot.png)
 
 ## 🎯 Scope Limitations
 

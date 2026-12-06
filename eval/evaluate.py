@@ -179,8 +179,8 @@ def main():
 
     # Plot Pareto Frontier
     ax.set_title("EnTrance Pareto Frontier: Diversity vs. Semantic Continuity", fontsize=12, fontweight='bold')
-    ax.set_xlabel("Cross-Run Lexical Diversity (1 - TF-IDF Cosine Sim) [Higher = More Diverse]", fontsize=10)
-    ax.set_ylabel("Local Semantic Continuity (Adjacent Sentence FastEmbed Sim) [Higher = Smoother]", fontsize=10)
+    ax.set_xlabel("Cross-Run Lexical Diversity [Higher = More Diverse]", fontsize=10)
+    ax.set_ylabel("Local Semantic Continuity [Higher = Smoother]", fontsize=10)
     ax.grid(True, linestyle='--', alpha=0.6)
     ax.legend(loc='lower left', frameon=True)
     
