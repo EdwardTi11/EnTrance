@@ -147,4 +147,4 @@ Distributed under the **MIT License**. See `LICENSE` for more information.
 
 EnTrance is built on top of open-source inference tooling:
 
-- [**llama.cpp**](https://github.com) & [**llama-cpp-python**](https://github.com)
+- [**llama.cpp**](https://github.com/ggml-org/llama.cpp) & [**llama-cpp-python**](https://github.com/abetlen/llama-cpp-python)
